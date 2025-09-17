@@ -1,26 +1,22 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from "vue-router";
 
 const routes = [
+  { path: "/", redirect: "/employees" },
   {
-    path: '/',
-    name: 'home',
-    component: () => import('@/views/Home.vue')
+    path: "/employees",
+    name: "employees",
+    component: () => import("@/views/Employees.vue"),
   },
   {
-    path: '/employees',
-    name: 'employees',
-    component: () => import('@/views/Employees.vue')
+    path: "/documents",
+    name: "documents",
+    component: () => import("@/views/Documents.vue"),
   },
-  {
-    path: '/documents',
-    name: 'documents',
-    component: () => import('@/views/Documents.vue')
-  }
-]
+];
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
-})
+  routes,
+});
 
-export default router
+export default router;
